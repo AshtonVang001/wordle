@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leaderboard &mdash; Wordle</title>
+    <link rel="stylesheet" href="../constants/layout.css" />
+  </head>
+  <body>
+    <div id="layout-header"></div>
+
+    <main>
+      <section class="page">
+        <h1>Leaderboard</h1>
+        <p>Top players by score. Log in to get yourself on the board.</p>
+
+        <table class="leaderboard-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Player</th>
+              <th>Score</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-body">
+            <!-- Rows populated from the backend -->
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <div id="layout-footer"></div>
+
+    <script src="../js/layout/layout.js"></script>
+    <script>
+      loadLayout("../layout/layout.html");
+    </script>
+  </body>
+</html>

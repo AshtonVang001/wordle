@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Creator &mdash; Wordle</title>
+    <link rel="stylesheet" href="../constants/layout.css" />
+  </head>
+  <body>
+    <div id="layout-header"></div>
+
+    <main>
+      <section class="page">
+        <h1>Puzzle Creator</h1>
+        <p>Make your own 5-letter puzzle and share it with friends.</p>
+
+        <form class="form" id="creator-form">
+          <label>
+            Secret word
+            <input
+              type="text"
+              name="word"
+              maxlength="5"
+              minlength="5"
+              pattern="[A-Za-z]{5}"
+              placeholder="5 letters"
+              required
+            />
+          </label>
+          <button type="submit" class="button">Create puzzle</button>
+        </form>
+      </section>
+    </main>
+
+    <div id="layout-footer"></div>
+
+    <script src="../js/layout/layout.js"></script>
+    <script>
+      loadLayout("../layout/layout.html");
+    </script>
+  </body>
+</html>

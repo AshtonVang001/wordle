@@ -327,3 +327,252 @@ main {
   font-size: 0.8rem;
   color: var(--muted);
 }
+
+/* ── Generic page content ────────────────────────────── */
+
+.page {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 48px 24px 72px;
+}
+
+.page h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  margin-bottom: 16px;
+}
+
+.page p {
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.page p strong,
+.page p em {
+  color: var(--text);
+}
+
+.page .lead {
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+/* ── Buttons (links & form actions) ──────────────────── */
+
+.button {
+  display: inline-block;
+  padding: 12px 28px;
+  margin: 8px 8px 8px 0;
+  background-color: var(--green);
+  color: var(--text);
+  border: none;
+  border-radius: 24px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    transform 0.1s;
+}
+
+.button:hover {
+  background-color: #4a7d46;
+  transform: translateY(-1px);
+}
+
+.button.secondary {
+  background-color: transparent;
+  color: var(--green);
+  border: 2px solid var(--green);
+}
+
+.button.secondary:hover {
+  background-color: rgba(83, 141, 78, 0.12);
+}
+
+/* ── Forms (login / creator) ─────────────────────────── */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 22rem;
+  margin-top: 24px;
+}
+
+.form label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.form input {
+  width: 100%;
+  padding: 10px 12px;
+  margin-top: 6px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.form input:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 1px;
+}
+
+/* ── Leaderboard table ───────────────────────────────── */
+
+.leaderboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 24px;
+}
+
+.leaderboard-table th,
+.leaderboard-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.leaderboard-table th {
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── Game: info + status ─────────────────────────────── */
+
+.game-info {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  color: var(--muted);
+  margin: 16px 0;
+}
+
+#status {
+  text-align: center;
+  min-height: 1.2em;
+  color: var(--yellow);
+  font-weight: 700;
+}
+
+/* ── Game: board ─────────────────────────────────────── */
+
+#board {
+  display: grid;
+  gap: 6px;
+  width: min(100%, 22rem);
+  margin: 16px auto;
+}
+
+#board .row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+#board .tile {
+  width: auto;
+  height: auto;
+  aspect-ratio: 1;
+  font-size: 1.8rem;
+}
+
+#board .tile[data-state="empty"] {
+  background-color: var(--surface);
+  border-color: var(--border);
+}
+
+#board .tile[data-state="filled"] {
+  background-color: var(--surface);
+  border-color: var(--muted);
+}
+
+#board .tile[data-state="correct"] {
+  background-color: var(--green);
+  border-color: var(--green);
+}
+
+#board .tile[data-state="present"] {
+  background-color: var(--yellow);
+  border-color: var(--yellow);
+}
+
+#board .tile[data-state="absent"] {
+  background-color: var(--absent);
+  border-color: var(--absent);
+}
+
+/* ── Game: on-screen keyboard ────────────────────────── */
+
+#keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  max-width: 30rem;
+  margin: 16px auto;
+}
+
+.kb-row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.key {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 0;
+  background-color: var(--muted);
+  color: var(--text);
+  border: none;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.key.wide {
+  flex: 1.5;
+  font-size: 0.75rem;
+}
+
+.key[data-state="correct"] {
+  background-color: var(--green);
+}
+
+.key[data-state="present"] {
+  background-color: var(--yellow);
+}
+
+.key[data-state="absent"] {
+  background-color: var(--absent);
+}
+
+#new-game {
+  display: block;
+  margin: 8px auto 0;
+}
+
+#summary {
+  text-align: center;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+#summary h2 {
+  margin-bottom: 12px;
+}
