@@ -73,13 +73,13 @@ body {
   color: var(--text);
 }
 
-.nav-links a.nav-cta {
+.nav-links a.nav-active {
   background-color: var(--green);
   color: var(--text);
   border-radius: 20px;
 }
 
-.nav-links a.nav-cta:hover {
+.nav-links a.nav-active:hover {
   background-color: #4a7d46;
   color: var(--text);
 }
