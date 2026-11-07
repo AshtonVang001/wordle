@@ -20,8 +20,7 @@ async function loadLayout(layoutPath) {
 }
 
 function highlightCurrentPage() {
-  const currentPage =
-    location.pathname.split("/").pop() || "home.html";
+  const currentPage = location.pathname.split("/").pop() || "home.html";
 
   document.querySelectorAll(".nav-links a").forEach((link) => {
     const linkPage = link.getAttribute("href").split("/").pop();
