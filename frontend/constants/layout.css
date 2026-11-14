@@ -426,6 +426,45 @@ main {
   outline-offset: 1px;
 }
 
+/* Inline validation + status messages for auth forms. */
+.field-error {
+  display: block;
+  margin-top: 4px;
+  color: #e06666;
+  font-size: 0.8rem;
+  font-weight: 600;
+  min-height: 1em;
+}
+
+.form-message {
+  min-height: 1.2em;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.form-message.error {
+  color: #e06666;
+}
+
+.form-message.success {
+  color: var(--green);
+}
+
+/* Logged-in user chip + logout button in the navbar. */
+.nav-user {
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 6px 14px;
+}
+
+.nav-logout {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
 /* ── Leaderboard table ───────────────────────────────── */
 
 .leaderboard-table {
