@@ -3,6 +3,9 @@
 .env.*
 !.env.example
 
+# Local backend config (DB password + JWT secret). Commit config.example.php only.
+/backend/config.php
+
 # macOS
 .DS_Store
 
