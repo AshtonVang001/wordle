@@ -30,6 +30,7 @@
         </div>
 
         <p id="status" role="status" aria-live="polite"></p>
+        <p id="board-announcer" class="sr-only" aria-live="polite"></p>
 
         <div id="board" role="group" aria-label="Game board">
           <div class="row">
@@ -176,12 +177,14 @@
 
         <button id="new-game" type="button" class="button">New game</button>
 
-        <section id="summary" hidden>
+        <section id="summary" aria-live="polite" hidden>
           <h2>Game over</h2>
-          <p id="summary-result"></p>
+          <p id="summary-result" class="summary-headline"></p>
           <p>The word was: <strong id="summary-target"></strong></p>
           <p>Points earned: <span id="summary-points"></span></p>
           <p>Time: <span id="summary-time"></span>s</p>
+          <p id="summary-saved" class="summary-saved"></p>
+          <button id="play-again" type="button" class="button">Play again</button>
         </section>
       </section>
     </main>
