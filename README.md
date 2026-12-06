@@ -20,9 +20,11 @@ wordleProject/
 │   ├── auth/                register, login, logout, me (JWT)
 │   ├── games/               start, complete, stats  (server-authoritative scoring)
 │   ├── lib/                 response, auth, games helpers
-│   ├── sql/                 setup.sql (users + app user), games_setup.sql (games)
-│   ├── data/words.txt       five-letter word list (source of truth)
-│   ├── words.php            validated word-list endpoint
+│   ├── sql/                 setup.sql (users + app user), games_setup.sql (games),
+│   │                        SCHEMA.md (ER description)
+│   ├── data/                answers.txt (503 target pool), guesses.txt (15,921
+│   │                        accepted guesses), DATASETS.md (source + license)
+│   ├── words.php            validated word-datasets endpoint ({answers, guesses})
 │   ├── leaderboard.php      public leaderboard endpoint
 │   ├── db.php, config.example.php, jwt_helper.php
 │   └── config.php           local secrets (gitignored; copy from the example)
@@ -33,9 +35,12 @@ wordleProject/
 │   │   ├── game/            engine.js, view.js, timer.js  (pure game logic + DOM)
 │   │   ├── auth/            authForm.js
 │   │   └── layout/          layout.js
-│   ├── constants/           layout.css, index.css
+│   ├── constants/           layout.css
 │   └── layout/              shared header/footer
-└── tests/engine.test.mjs    Node regression tests for the game engine
+├── tests/engine.test.mjs    Node regression tests for the game engine
+├── SECURITY.md              secrets handling + credential-rotation notes
+├── SPEC_COMPLIANCE.md       requirement-by-requirement rubric matrix
+└── GAMEPLAY_AUDIT.md        pre-work audit findings
 ```
 
 ## Setup
@@ -53,9 +58,13 @@ wordleProject/
 3. **Config:** `cp backend/config.example.php backend/config.php` and fill in the
    DB password (must match `setup.sql`) and a long random `JWT_SECRET`.
    `config.php` is gitignored — never commit real secrets.
-4. **Word list:** `backend/data/words.txt`, one word per line. The server
-   lowercases, de-duplicates, and drops anything that is not exactly five letters.
-   Edit that file to change the list. *(Dataset source: fill in citation.)*
+4. **Word datasets:** two files in `backend/data/`, one word per line:
+   `answers.txt` (the 503-word target pool) and `guesses.txt` (the 15,921-word
+   accepted-guess dictionary). The server lowercases, de-duplicates, drops
+   anything not exactly five letters a-z, and unions the answers into the guesses
+   so every answer is always a valid guess. Source, license, and the
+   regeneration/import procedure are documented in
+   [`backend/data/DATASETS.md`](backend/data/DATASETS.md).
 5. **Run:**
    ```sh
    php -S localhost:8000      # from the project root
@@ -71,7 +80,7 @@ All responses are JSON. Routes marked **yes** require `Authorization: Bearer <to
 
 | Route | Auth | Purpose |
 |---|---|---|
-| `GET /backend/words.php` | no | validated five-letter word list |
+| `GET /backend/words.php` | no | validated five-letter datasets: `{answers, guesses}` |
 | `POST /backend/auth/register.php` · `login.php` · `logout.php` | no | accounts (returns JWT) |
 | `GET /backend/auth/me.php` | yes | current user |
 | `POST /backend/games/start.php` | yes | abandon any unfinished game, create a new one, return `game_id` |
@@ -105,11 +114,19 @@ total time = completed games only; abandoned games add nothing.
 
 ## Security notes
 
-- Passwords are stored with `password_hash()`; auth uses signed JWTs with expiry.
+- Passwords are stored with `password_hash()`; auth uses signed JWTs with expiry,
+  a pinned algorithm allow-list (HS256), and constant-time signature comparison.
+- Usernames are restricted to `^[A-Za-z0-9_]{3,20}$` (client + server) and are
+  rendered with `textContent`, so they cannot inject HTML.
 - All user-supplied values in SQL use prepared statements; leaderboard sort
   fields are whitelisted (never interpolated raw).
-- The score is server-authoritative. **Known limitation:** because guess
-  evaluation runs client-side, the server trusts the reported `won`/`attempts`
-  (it validates their ranges but does not re-verify the guessed word). Making the
-  server fully authoritative over the *outcome* would require server-side guess
-  checking — out of scope for this course project.
+- Uncaught server errors return a generic JSON 500; stack traces, SQL, and file
+  paths are logged server-side only, never sent to the client.
+- Secrets live only in the gitignored `config.php`. See
+  [`SECURITY.md`](SECURITY.md) for credential handling and rotation notes.
+- The score is server-authoritative. **Known limitation (allowed by the course
+  spec §11):** guess evaluation runs client-side, so the server trusts the
+  reported `won`/`attempts` (it validates their ranges, ownership, and state
+  transitions, and rejects duplicate completion, but does not re-verify the
+  guessed word). Full server authority over the *outcome* is explicitly not
+  required for this project.

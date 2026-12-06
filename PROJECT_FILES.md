@@ -30,11 +30,14 @@ with `git log --format="%an" -- <path>`.
 | js/gameApi.js | Ashish | word-list, start/complete game, and stats calls |
 | js/stats.js | Ashish | shows cumulative stats for logged-in players |
 | js/leaderboard.js | Ashish | loads rows, sorts columns, shows sort direction |
-| constants/layout.css, constants/index.css | Ashton | site styling |
-| index.html, js/index.js | Ashton | original starter home page |
+| constants/layout.css | Ashton | site styling (animations, responsive nav, a11y cues) |
+| index.html | Ashton | root redirect to pages/home.html |
 
-> The word list now loads from the server (`words.php` → `data/words.txt`), so the
-> old built-in `js/game/words.js` was removed during integration.
+> The word data loads from the server (`words.php` → `data/answers.txt` +
+> `data/guesses.txt`), so no word list is embedded in the JavaScript. The engine
+> draws targets from the 503-word answer pool and validates guesses against the
+> 15,921-word dictionary. The empty `constants/index.css` and unused
+> `js/index.js` were removed during this cleanup.
 
 ## Backend (`backend/`)
 | File | Author | Purpose |
@@ -43,7 +46,7 @@ with `git log --format="%an" -- <path>`.
 | jwt_helper.php, lib/auth.php | Ashton | token signing, verification, `require_auth()` |
 | lib/response.php, db.php, config.example.php | Ashton | JSON helpers, DB connection, config template |
 | sql/setup.sql | Ashton | database, `users` table, app database user |
-| words.php, data/words.txt | Ashish | validated five-letter word list endpoint |
+| words.php, data/answers.txt, data/guesses.txt | Ashish | validated five-letter datasets endpoint ({answers, guesses}); DATASETS.md documents source/license |
 | games/start.php | Ashish | create a game record, abandon unfinished ones |
 | games/complete.php | Ashish | validate and record a finished game once; server recomputes score |
 | games/stats.php | Ashish | cumulative stats for the logged-in player |
