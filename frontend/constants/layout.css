@@ -84,6 +84,18 @@ body {
   color: var(--text);
 }
 
+/* Hamburger toggle — hidden on desktop, shown on narrow screens. */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
 /* ── Main ────────────────────────────────────────────── */
 
 main {
@@ -743,5 +755,67 @@ th button:focus-visible {
   .button {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* ── Responsive: tablets and phones ──────────────────── */
+
+/* Collapse the navigation into a hamburger menu on narrow screens. */
+@media (max-width: 640px) {
+  .site-header {
+    height: auto;
+    padding: 10px 16px;
+  }
+  .nav {
+    flex-wrap: wrap;
+  }
+  .nav-toggle {
+    display: block;
+  }
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 0;
+    margin-top: 8px;
+  }
+  .nav-links.open {
+    display: flex;
+  }
+  .nav-links li {
+    width: 100%;
+  }
+  .nav-links a,
+  .nav-user {
+    display: block;
+    padding: 10px 12px;
+  }
+}
+
+/* Keep the board and keyboard comfortable on small phones. */
+@media (max-width: 480px) {
+  .page {
+    padding: 32px 16px 56px;
+  }
+  #board {
+    width: min(100%, 20rem);
+  }
+  #board .tile {
+    font-size: 1.4rem;
+  }
+  #board .tile[data-state]::after {
+    font-size: 0.6rem;
+  }
+  .game-info {
+    gap: 16px;
+    font-size: 0.9rem;
+  }
+  .key {
+    padding: 12px 0;
+    font-size: 0.8rem;
+  }
+  .key.wide {
+    font-size: 0.65rem;
   }
 }

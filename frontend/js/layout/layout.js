@@ -18,6 +18,26 @@ async function loadLayout(layoutPath) {
 
   highlightCurrentPage();
   updateNavAuth();
+  setupNavToggle();
+}
+
+// Hamburger menu for narrow screens: toggle the nav list and keep the button's
+// aria-expanded state in sync.
+function setupNavToggle() {
+  const toggle = document.getElementById("nav-toggle");
+  const links = document.getElementById("nav-links-list");
+  if (!toggle || !links) return;
+  toggle.addEventListener("click", () => {
+    const open = links.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  // Collapse the menu after following a link.
+  links.addEventListener("click", (e) => {
+    if (e.target.closest("a")) {
+      links.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+    }
+  });
 }
 
 // Swap the "Login" nav link for the username + a Logout button when the user
