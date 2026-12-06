@@ -2,13 +2,20 @@
 // Loaded after api.js; adds functions to window.WordleApi and reuses its
 // apiRequest() so the Bearer token and error handling stay in one place.
 Object.assign(window.WordleApi, {
-  // Five-letter word list from the server. Throws if missing or malformed.
+  // Five-letter word datasets from the server: { answers, guesses }.
+  // Both are re-validated client-side. Throws if either is missing/malformed.
   async getWords() {
     const data = await apiRequest("/words.php");
-    const words = Array.isArray(data.words) ? data.words : [];
-    const valid = words.filter((w) => typeof w === "string" && /^[a-z]{5}$/.test(w));
-    if (valid.length === 0) throw new Error("The word list is empty or malformed.");
-    return valid;
+    const clean = (list) =>
+      (Array.isArray(list) ? list : []).filter(
+        (w) => typeof w === "string" && /^[a-z]{5}$/.test(w)
+      );
+    const answers = clean(data.answers);
+    const guesses = clean(data.guesses);
+    if (answers.length === 0 || guesses.length === 0) {
+      throw new Error("The word list is empty or malformed.");
+    }
+    return { answers, guesses };
   },
 
   // Logged-in players only: create a game record and get its id.

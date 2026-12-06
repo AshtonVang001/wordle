@@ -46,21 +46,33 @@ export function evaluateGuess(guess, target) {
 }
 
 export class WordleEngine {
-  #words;
+  #answers;
   #wordSet;
   #random;
 
+  // Accepts separate answer and guess lists:
+  //   answers — the pool a target is drawn from (small, curated)
+  //   guesses — every word a player may submit (large dictionary)
+  // For backwards compatibility a single `words` list is accepted and used for
+  // both roles. The answer pool is always unioned into the guess set, so every
+  // possible answer is guaranteed to be an accepted guess.
   constructor({
     words,
+    answers = words,
+    guesses = words,
     maxRows = MAX_ROWS,
     wordLength = WORD_LENGTH,
     random = Math.random,
   } = {}) {
-    if (!words || words.length === 0) {
-      throw new Error("WordleEngine requires a non-empty word list");
+    if (!answers || answers.length === 0) {
+      throw new Error("WordleEngine requires a non-empty answer list");
     }
-    this.#words = words;
-    this.#wordSet = new Set(words.map((w) => w.toUpperCase()));
+    if (!guesses || guesses.length === 0) {
+      throw new Error("WordleEngine requires a non-empty guess list");
+    }
+    this.#answers = answers.map((w) => w.toUpperCase());
+    this.#wordSet = new Set(guesses.map((w) => w.toUpperCase()));
+    for (const a of this.#answers) this.#wordSet.add(a); // answers ⊆ guesses
     this.#random = random;
     this.maxRows = maxRows;
     this.wordLength = wordLength;
@@ -74,10 +86,9 @@ export class WordleEngine {
     this.status = GameStatus.PLAYING;
   }
 
+  // Unbiased uniform selection from the answer pool.
   #pickTarget() {
-    return this.#words[
-      Math.floor(this.#random() * this.#words.length)
-    ].toUpperCase();
+    return this.#answers[Math.floor(this.#random() * this.#answers.length)];
   }
 
   get isOver() {

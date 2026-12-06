@@ -94,6 +94,57 @@ test("word not in list is rejected", () => {
   assert.equal(r.reason, "unknown-word");
 });
 
+// --- separate answer pool vs accepted-guess dictionary -------------------
+
+test("a guess in the dictionary but NOT the answer pool is accepted", () => {
+  // answers: only ABIDE can be the target; guesses: a larger dictionary.
+  const e = new WordleEngine({
+    answers: ["ABIDE"],
+    guesses: ["ABIDE", "CRANE", "SLATE", "STARE"],
+    random: () => 0,
+  });
+  assert.equal(e.target, "ABIDE");
+  "CRANE".split("").forEach((c) => e.addLetter(c)); // not an answer, but valid guess
+  const r = e.submit();
+  assert.equal(r.accepted, true, "valid non-answer guess must be accepted");
+  assert.equal(r.row, 0); // consumed a row because it was accepted
+});
+
+test("a word outside the guess dictionary is still rejected without using a row", () => {
+  const e = new WordleEngine({
+    answers: ["ABIDE"],
+    guesses: ["ABIDE", "CRANE"],
+    random: () => 0,
+  });
+  "SLATE".split("").forEach((c) => e.addLetter(c)); // not in guesses
+  const r = e.submit();
+  assert.equal(r.accepted, false);
+  assert.equal(r.reason, "unknown-word");
+  assert.equal(e.row, 0); // rejected guesses never consume an attempt
+});
+
+test("the target is only ever drawn from the answer pool", () => {
+  // With many guess words but one answer, every draw must be that answer.
+  const guesses = ["ABIDE", "CRANE", "SLATE", "STARE", "AUDIO", "RAISE"];
+  for (const r of [0, 0.25, 0.5, 0.75, 0.999]) {
+    const e = new WordleEngine({ answers: ["ABIDE"], guesses, random: () => r });
+    assert.equal(e.target, "ABIDE");
+  }
+});
+
+test("every answer is automatically an accepted guess (answers ⊆ guesses)", () => {
+  // An answer missing from the guesses list must still be submittable.
+  const e = new WordleEngine({
+    answers: ["XYLYL"],
+    guesses: ["CRANE"], // deliberately omits the answer
+    random: () => 0,
+  });
+  "XYLYL".split("").forEach((c) => e.addLetter(c));
+  const r = e.submit();
+  assert.equal(r.accepted, true);
+  assert.equal(r.status, GameStatus.WON);
+});
+
 test("six wrong guesses lose the game and reveal no further input", () => {
   const e = fixedTarget(); // target ABIDE
   const wrong = ["CRANE", "TOILS", "REACT", "SPEED", "ALLOY", "CRANE"];

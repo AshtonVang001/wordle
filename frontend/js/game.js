@@ -11,10 +11,10 @@ const STATUS_MESSAGES = {
 };
 
 class GameController {
-  constructor(words) {
+  constructor({ answers, guesses }) {
     this.gameReady = null; // [server] resolves once the game record exists
     this.gameId = null;
-    this.engine = new WordleEngine({ words });
+    this.engine = new WordleEngine({ answers, guesses });
     this.view = new GameView();
     this.timer = new Timer((seconds) => this.view.setTimer(seconds));
 
@@ -124,8 +124,8 @@ class GameController {
 // [server] Load the word list from the backend, then start the game.
 async function boot() {
   try {
-    const words = await WordleApi.getWords();
-    new GameController(words);
+    const datasets = await WordleApi.getWords();
+    new GameController(datasets);
   } catch (err) {
     const status = document.getElementById("status");
     if (status) status.textContent = "Could not load the word list. Please refresh the page.";
