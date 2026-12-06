@@ -72,6 +72,17 @@ function initRegisterForm() {
     const password = form.password.value.trim();
     const confirmPassword = form.confirm_password.value.trim();
 
+    // Client-side checks mirror the server's rules (server still re-validates).
+    if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) {
+      setFieldErrors({
+        username: "Username must be 3-20 letters, digits, or underscores.",
+      });
+      return;
+    }
+    if (password.length < 6) {
+      setFieldErrors({ password: "Password must have at least 6 characters." });
+      return;
+    }
     if (password !== confirmPassword) {
       setFieldErrors({ confirm_password: "Passwords did not match." });
       return;

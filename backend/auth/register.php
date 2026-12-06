@@ -20,6 +20,8 @@ $confirm_password = isset($input['confirm_password']) ? trim($input['confirm_pas
 $errors = array();
 if ($username === '') {
     $errors['username'] = 'Please enter a username.';
+} elseif (!preg_match('/^[A-Za-z0-9_]{3,20}$/', $username)) {
+    $errors['username'] = 'Username must be 3-20 letters, digits, or underscores.';
 }
 if ($password === '') {
     $errors['password'] = 'Please enter a password.';

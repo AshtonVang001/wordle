@@ -32,9 +32,18 @@ async function updateNavAuth() {
   const user = await WordleApi.currentUser();
   if (!user) return; // not logged in — leave the Login link as-is
 
-  loginItem.innerHTML =
-    `<span class="nav-user">${user.username}</span>` +
-    `<button type="button" class="nav-links-logout nav-logout nav-user" id="nav-logout">Logout</button>`;
+  // Build the logged-in chip with safe DOM methods so a username can never be
+  // interpreted as HTML (textContent escapes it).
+  loginItem.replaceChildren();
+  const nameEl = document.createElement("span");
+  nameEl.className = "nav-user";
+  nameEl.textContent = user.username;
+  const logoutBtn = document.createElement("button");
+  logoutBtn.type = "button";
+  logoutBtn.className = "nav-links-logout nav-logout nav-user";
+  logoutBtn.id = "nav-logout";
+  logoutBtn.textContent = "Logout";
+  loginItem.append(nameEl, logoutBtn);
 
   document.getElementById("nav-logout").addEventListener("click", async () => {
     await WordleApi.logout();
