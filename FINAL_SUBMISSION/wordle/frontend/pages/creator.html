@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Creator &mdash; Wordle</title>
+    <link rel="stylesheet" href="../constants/layout.css" />
+  </head>
+  <body>
+    <div id="layout-header"></div>
+
+    <main>
+      <section class="page">
+        <h1>Creators</h1>
+        <p class="lead">
+          Wordle was built by a team of two for CSci 130 Web Programming, Fall 2026.
+        </p>
+        <p>
+          Our goal was to build a complete multi-page Wordle site: a browser-based game,
+          user accounts, saved statistics, and a sortable leaderboard.
+        </p>
+
+        <h2>The team</h2>
+
+        <article>
+          <h3>Ashish Pathak</h3>
+          <p><strong>Role:</strong> Front-end developer and server-side game logic</p>
+
+          <h4>HTML and CSS</h4>
+          <ul class="rules">
+            <li>Built the pages and their content: Home, Rules, How to Play, Creator, About, Leaderboard, and the game page structure.</li>
+            <li>Wrote the Rules page: objective, tile colors with symbols, repeated letters, the scoring table, and end-of-game conditions.</li>
+            <li>Handled accessibility: page titles, heading order, labeled forms, alert messages, and symbols so letter state is not shown by color alone.</li>
+            <li>Wrote the instructions file that gave the game its element IDs and tile and key states.</li>
+          </ul>
+
+          <h4>Server-side game logic</h4>
+          <ul class="rules">
+            <li>Built the word-list endpoint, which cleans and validates the five-letter dataset.</li>
+            <li>Built game recording: starting a game, completing it exactly once, and recomputing the score on the server.</li>
+            <li>Built the player statistics endpoint and the leaderboard endpoint with sorting and tie-breakers.</li>
+            <li>Designed the <code>games</code> table.</li>
+          </ul>
+
+          <h4>Front-end connections and documentation</h4>
+          <ul class="rules">
+            <li>Added the code that loads words from the server and saves finished games.</li>
+            <li>Built the stats panel on the Play page and the sortable leaderboard table.</li>
+            <li>Wrote the README with setup steps, the API table, and the test plan.</li>
+          </ul>
+        </article>
+
+        <article>
+          <h3>Ashton Vang</h3>
+          <p><strong>Role:</strong> Game and application developer</p>
+
+          <h4>JavaScript game</h4>
+          <ul class="rules">
+            <li>Built the game engine: guess handling, letter evaluation, the six-guess limit, and scoring.</li>
+            <li>Built the game controller, the on-screen and physical keyboard input, the tile rendering, and the timer.</li>
+            <li>Connected the game to the page elements using the IDs from the HTML.</li>
+          </ul>
+
+          <h4>Authentication and accounts</h4>
+          <ul class="rules">
+            <li>Built registration, login, logout, and the current-user endpoint in PHP, with password hashing and JWT tokens.</li>
+            <li>Designed the <code>users</code> table and set up the database and a dedicated app database user.</li>
+            <li>Built the shared PHP foundation: database connection, config template, JSON response helpers, and the token-checking helper.</li>
+            <li>Built the login and registration form behavior, validation messages, and the navbar login and logout state.</li>
+          </ul>
+
+          <h4>Project setup</h4>
+          <ul class="rules">
+            <li>Created the GitHub repository, the starter home page, and the shared header and footer layout.</li>
+          </ul>
+        </article>
+
+        <h2>Done together</h2>
+        <ul class="rules">
+          <li>Agreed on the work split and on the IDs and states that connect the HTML to the JavaScript.</li>
+          <li>Integration, testing, and the demo.</li>
+        </ul>
+
+        <p>Want to play? <a class="link-more" href="play.html">Start a game</a>.</p>
+      </section>
+    </main>
+
+    <div id="layout-footer"></div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/layout/layout.js"></script>
+    <script>
+      loadLayout("../layout/layout.html");
+    </script>
+  </body>
+</html>

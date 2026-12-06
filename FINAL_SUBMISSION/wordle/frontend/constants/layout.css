@@ -1,0 +1,617 @@
+:root {
+  --bg: #121213;
+  --surface: #1a1a1b;
+  --border: #3a3a3c;
+  --text: #ffffff;
+  --muted: #818384;
+  --green: #538d4e;
+  --yellow: #b59f3b;
+  --absent: #3a3a3c;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Clear Sans", "Helvetica Neue", Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header ─────────────────────────────────────────── */
+
+.site-header {
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--border);
+  height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+}
+
+.nav {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 4px;
+  transition: color 0.15s;
+}
+
+.nav-links a:hover {
+  color: var(--text);
+}
+
+.nav-links a.nav-active {
+  background-color: var(--green);
+  color: var(--text);
+  border-radius: 20px;
+}
+
+.nav-links a.nav-active:hover {
+  background-color: #4a7d46;
+  color: var(--text);
+}
+
+/* ── Main ────────────────────────────────────────────── */
+
+main {
+  flex: 1;
+}
+
+/* ── Footer ──────────────────────────────────────────── */
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 20px;
+  text-align: center;
+}
+
+.footer-copy {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* ── Tile (shared component) ─────────────────────────── */
+
+.tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 800;
+  width: 64px;
+  height: 64px;
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  text-transform: uppercase;
+  color: var(--text);
+  background-color: var(--surface);
+  user-select: none;
+}
+
+.tile.green {
+  background-color: var(--green);
+  border-color: var(--green);
+}
+
+.tile.yellow {
+  background-color: var(--yellow);
+  border-color: var(--yellow);
+}
+
+.tile.gray {
+  background-color: var(--absent);
+  border-color: var(--absent);
+}
+
+.tile.sm {
+  width: 44px;
+  height: 44px;
+  font-size: 1.25rem;
+}
+
+/* ── Homepage: Hero ──────────────────────────────────── */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 72px 24px 56px;
+  gap: 24px;
+}
+
+.hero-tiles {
+  display: flex;
+  gap: 8px;
+}
+
+.hero-title {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+}
+
+.hero-subtitle {
+  color: var(--muted);
+  font-size: 1.1rem;
+  max-width: 340px;
+  line-height: 1.5;
+}
+
+.btn-play {
+  display: inline-block;
+  background-color: var(--green);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 14px 40px;
+  border-radius: 32px;
+  transition:
+    background-color 0.15s,
+    transform 0.1s;
+}
+
+.btn-play:hover {
+  background-color: #4a7d46;
+  transform: translateY(-1px);
+}
+
+/* ── Homepage: How to Play ───────────────────────────── */
+
+.how-to-play {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 0 24px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.how-to-play h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.rules {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rules li {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  padding-left: 16px;
+  position: relative;
+}
+
+.rules li::before {
+  content: "–";
+  position: absolute;
+  left: 0;
+  color: var(--border);
+}
+
+.examples {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.example {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.example-row {
+  display: flex;
+  gap: 6px;
+}
+
+.example p {
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.example p strong {
+  color: var(--text);
+}
+
+.link-more {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  align-self: flex-start;
+  transition: color 0.15s;
+}
+
+.link-more:hover {
+  color: var(--text);
+}
+
+/* ── Homepage: Page Nav ──────────────────────────────── */
+
+.page-nav {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 0 24px 72px;
+}
+
+.page-nav h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+
+.page-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.page-nav-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+
+.page-nav-card:hover {
+  border-color: var(--muted);
+  background-color: #222223;
+}
+
+.page-nav-card span {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.page-nav-card small {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ── Generic page content ────────────────────────────── */
+
+.page {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 48px 24px 72px;
+}
+
+.page h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  margin-bottom: 16px;
+}
+
+.page p {
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.page p strong,
+.page p em {
+  color: var(--text);
+}
+
+.page .lead {
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+/* ── Buttons (links & form actions) ──────────────────── */
+
+.button {
+  display: inline-block;
+  padding: 12px 28px;
+  margin: 8px 8px 8px 0;
+  background-color: var(--green);
+  color: var(--text);
+  border: none;
+  border-radius: 24px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    transform 0.1s;
+}
+
+.button:hover {
+  background-color: #4a7d46;
+  transform: translateY(-1px);
+}
+
+.button.secondary {
+  background-color: transparent;
+  color: var(--green);
+  border: 2px solid var(--green);
+}
+
+.button.secondary:hover {
+  background-color: rgba(83, 141, 78, 0.12);
+}
+
+/* ── Forms (login / creator) ─────────────────────────── */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 22rem;
+  margin-top: 24px;
+}
+
+.form label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.form input {
+  width: 100%;
+  padding: 10px 12px;
+  margin-top: 6px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.form input:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 1px;
+}
+
+/* Inline validation + status messages for auth forms. */
+.field-error {
+  display: block;
+  margin-top: 4px;
+  color: #e06666;
+  font-size: 0.8rem;
+  font-weight: 600;
+  min-height: 1em;
+}
+
+.form-message {
+  min-height: 1.2em;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.form-message.error {
+  color: #e06666;
+}
+
+.form-message.success {
+  color: var(--green);
+}
+
+/* Logged-in user chip + logout button in the navbar. */
+.nav-user {
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 6px 14px;
+}
+
+.nav-logout {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* ── Leaderboard table ───────────────────────────────── */
+
+.leaderboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 24px;
+}
+
+.leaderboard-table th,
+.leaderboard-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.leaderboard-table th {
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── Game: info + status ─────────────────────────────── */
+
+.game-info {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  color: var(--muted);
+  margin: 16px 0;
+}
+
+#status {
+  text-align: center;
+  min-height: 1.2em;
+  color: var(--yellow);
+  font-weight: 700;
+}
+
+/* ── Game: board ─────────────────────────────────────── */
+
+#board {
+  display: grid;
+  gap: 6px;
+  width: min(100%, 22rem);
+  margin: 16px auto;
+}
+
+#board .row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+#board .tile {
+  width: auto;
+  height: auto;
+  aspect-ratio: 1;
+  font-size: 1.8rem;
+}
+
+#board .tile[data-state="empty"] {
+  background-color: var(--surface);
+  border-color: var(--border);
+}
+
+#board .tile[data-state="filled"] {
+  background-color: var(--surface);
+  border-color: var(--muted);
+}
+
+#board .tile[data-state="correct"] {
+  background-color: var(--green);
+  border-color: var(--green);
+}
+
+#board .tile[data-state="present"] {
+  background-color: var(--yellow);
+  border-color: var(--yellow);
+}
+
+#board .tile[data-state="absent"] {
+  background-color: var(--absent);
+  border-color: var(--absent);
+}
+
+/* ── Game: on-screen keyboard ────────────────────────── */
+
+#keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  max-width: 30rem;
+  margin: 16px auto;
+}
+
+.kb-row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.key {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 0;
+  background-color: var(--muted);
+  color: var(--text);
+  border: none;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.key.wide {
+  flex: 1.5;
+  font-size: 0.75rem;
+}
+
+.key[data-state="correct"] {
+  background-color: var(--green);
+}
+
+.key[data-state="present"] {
+  background-color: var(--yellow);
+}
+
+.key[data-state="absent"] {
+  background-color: var(--absent);
+}
+
+#new-game {
+  display: block;
+  margin: 8px auto 0;
+}
+
+#summary {
+  text-align: center;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+#summary h2 {
+  margin-bottom: 12px;
+}

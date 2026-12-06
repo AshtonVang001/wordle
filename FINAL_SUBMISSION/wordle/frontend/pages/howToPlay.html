@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How To Play &mdash; Wordle</title>
+    <link rel="stylesheet" href="../constants/layout.css" />
+  </head>
+  <body>
+    <div id="layout-header"></div>
+
+    <main>
+      <section class="page">
+        <h1>How to Play</h1>
+
+        <p class="lead">
+          Guess the hidden <strong>WORDLE</strong> in six tries.
+        </p>
+
+        <ul class="rules">
+          <li>Each guess must be a valid 5-letter word.</li>
+          <li>Hit <strong>Enter</strong> to submit your guess.</li>
+          <li>
+            After each guess, the tile colors change to show how close you were
+            to the word.
+          </li>
+        </ul>
+      </section>
+
+      <section class="how-to-play">
+        <h2>Examples</h2>
+
+        <div class="examples">
+          <div class="example">
+            <div class="example-row" role="group" aria-label="Example guess WEARY: W is correct">
+              <div class="tile sm green">W</div>
+              <div class="tile sm">E</div>
+              <div class="tile sm">A</div>
+              <div class="tile sm">R</div>
+              <div class="tile sm">Y</div>
+            </div>
+            <p><strong>W</strong> is in the word and in the correct spot.</p>
+          </div>
+
+          <div class="example">
+            <div class="example-row" role="group" aria-label="Example guess PILLS: I is misplaced">
+              <div class="tile sm">P</div>
+              <div class="tile sm yellow">I</div>
+              <div class="tile sm">L</div>
+              <div class="tile sm">L</div>
+              <div class="tile sm">S</div>
+            </div>
+            <p><strong>I</strong> is in the word but in the wrong spot.</p>
+          </div>
+
+          <div class="example">
+            <div class="example-row" role="group" aria-label="Example guess VAGUE: U is absent">
+              <div class="tile sm">V</div>
+              <div class="tile sm">A</div>
+              <div class="tile sm">G</div>
+              <div class="tile sm gray">U</div>
+              <div class="tile sm">E</div>
+            </div>
+            <p><strong>U</strong> is not in the word in any spot.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="page">
+        <h2>Tips</h2>
+        <ul class="rules">
+          <li>Start with a word that has several common vowels and letters.</li>
+          <li>Use what the colors tell you to narrow down the next guess.</li>
+          <li>
+            A yellow letter is in the word &mdash; just try a different spot.
+          </li>
+        </ul>
+
+        <a class="button" href="play.html">Start Playing</a>
+        <a class="button secondary" href="rules.html">Scoring &amp; Rules</a>
+      </section>
+    </main>
+
+    <div id="layout-footer"></div>
+
+    <script src="../js/api.js"></script>
+
+    <script src="../js/layout/layout.js"></script>
+    <script>
+      loadLayout("../layout/layout.html");
+    </script>
+  </body>
+</html>

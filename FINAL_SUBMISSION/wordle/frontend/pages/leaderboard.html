@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leaderboard &mdash; Wordle</title>
+    <link rel="stylesheet" href="../constants/layout.css" />
+  </head>
+  <body>
+    <div id="layout-header"></div>
+
+    <main>
+      <section class="page">
+        <h1>Leaderboard</h1>
+        <p>Top players by score. Log in to get yourself on the board.</p>
+        <p>Use the column buttons to sort. Click the same column again to reverse the order.</p>
+        <p id="leaderboard-status" role="status" aria-live="polite"></p>
+
+        <div style="overflow-x: auto">
+          <table class="leaderboard-table" id="leaderboard">
+            <caption>Player rankings</caption>
+            <thead>
+              <tr>
+                <th scope="col" aria-sort="none"><button type="button" data-sort="username">Player</button></th>
+                <th scope="col" aria-sort="descending"><button type="button" data-sort="score">Score</button></th>
+                <th scope="col" aria-sort="none"><button type="button" data-sort="games_played">Games played</button></th>
+                <th scope="col" aria-sort="none"><button type="button" data-sort="total_seconds">Total time</button></th>
+                <th scope="col" aria-sort="none"><button type="button" data-sort="completed">Completed games</button></th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body">
+              <!-- Rows are added by js/leaderboard.js -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <div id="layout-footer"></div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/layout/layout.js"></script>
+    <script>
+      loadLayout("../layout/layout.html");
+    </script>
+    <script src="../js/leaderboard.js"></script>
+  </body>
+</html>

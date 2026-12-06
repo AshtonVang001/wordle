@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up &mdash; Wordle</title>
+    <link rel="stylesheet" href="../constants/layout.css" />
+  </head>
+  <body>
+    <div id="layout-header"></div>
+
+    <main>
+      <section class="page">
+        <h1>Sign Up</h1>
+        <p>Create an account to save your stats and climb the leaderboard.</p>
+
+        <form class="form" id="register-form" novalidate>
+          <label>
+            Username
+            <input
+              type="text"
+              name="username"
+              autocomplete="username"
+              required
+            />
+            <span class="field-error" data-error-for="username"></span>
+          </label>
+          <label>
+            Password
+            <input
+              type="password"
+              name="password"
+              autocomplete="new-password"
+              required
+            />
+            <span class="field-error" data-error-for="password"></span>
+          </label>
+          <label>
+            Confirm Password
+            <input
+              type="password"
+              name="confirm_password"
+              autocomplete="new-password"
+              required
+            />
+            <span class="field-error" data-error-for="confirm_password"></span>
+          </label>
+          <p class="form-message error" id="form-message" role="alert"></p>
+          <button type="submit" class="button">Create account</button>
+        </form>
+
+        <p style="margin-top: 16px">
+          Already have an account? <a href="login.html">Log in</a>.
+        </p>
+      </section>
+    </main>
+
+    <div id="layout-footer"></div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/layout/layout.js"></script>
+    <script src="../js/auth/authForm.js"></script>
+    <script>
+      loadLayout("../layout/layout.html");
+      initRegisterForm();
+    </script>
+  </body>
+</html>
