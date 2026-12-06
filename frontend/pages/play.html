@@ -12,6 +12,17 @@
     <main>
       <section class="page">
         <h1>Play Wordle</h1>
+        <noscript><p>This game needs JavaScript. Please enable it to play.</p></noscript>
+
+        <section id="stats" hidden aria-label="Your statistics">
+          <h2>Your stats</h2>
+          <ul class="rules">
+            <li>Cumulative score: <span id="stat-score">0</span></li>
+            <li>Games played: <span id="stat-played">0</span></li>
+            <li>Games won: <span id="stat-won">0</span></li>
+            <li>Total time played: <span id="stat-time">00:00:00</span></li>
+          </ul>
+        </section>
 
         <div class="game-info">
           <p>Time: <span id="timer">0</span>s</p>
@@ -20,7 +31,7 @@
 
         <p id="status" role="status" aria-live="polite"></p>
 
-        <div id="board" aria-label="Game board">
+        <div id="board" role="group" aria-label="Game board">
           <div class="row">
             <div class="tile" data-state="empty"></div>
             <div class="tile" data-state="empty"></div>
@@ -65,7 +76,7 @@
           </div>
         </div>
 
-        <div id="keyboard" aria-label="On-screen keyboard">
+        <div id="keyboard" role="group" aria-label="On-screen keyboard">
           <div class="kb-row">
             <button type="button" class="key" data-key="q" data-state="unused">
               Q
@@ -183,6 +194,8 @@
     <script>
       loadLayout("../layout/layout.html");
     </script>
+    <script src="../js/gameApi.js"></script>
+    <script src="../js/stats.js"></script>
     <script type="module" src="../js/game.js"></script>
   </body>
 </html>

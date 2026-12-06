@@ -1,7 +1,6 @@
 // game.js — controller/entry point. Wires user input to the engine (rules)
 // and reflects engine results through the view (DOM). Holds no game rules itself.
 
-import { WORDS } from "./game/words.js";
 import { WordleEngine, GameStatus } from "./game/engine.js";
 import { GameView } from "./game/view.js";
 import { Timer } from "./game/timer.js";
@@ -12,8 +11,10 @@ const STATUS_MESSAGES = {
 };
 
 class GameController {
-  constructor() {
-    this.engine = new WordleEngine({ words: WORDS });
+  constructor(words) {
+    this.gameReady = null; // [server] resolves once the game record exists
+    this.gameId = null;
+    this.engine = new WordleEngine({ words });
     this.view = new GameView();
     this.timer = new Timer((seconds) => this.view.setTimer(seconds));
 
@@ -26,6 +27,31 @@ class GameController {
     this.view.reset();
     this.view.setScore(this.engine.potentialScore);
     this.timer.start();
+    this.#startServerGame();
+  }
+
+  // [server] Logged-in players get a game record; guests just play.
+  #startServerGame() {
+    this.gameId = null;
+    this.gameReady = null;
+    if (!WordleApi.isLoggedIn()) return;
+    this.gameReady = WordleApi.startGame()
+      .then((r) => { this.gameId = r.game_id; })
+      .catch(() => {});
+  }
+
+  // [server] Send the finished game; the server recomputes the score.
+  async #saveResult(won, attempts, seconds) {
+    if (!this.gameReady) return;
+    await this.gameReady;
+    if (!this.gameId) return;
+    try {
+      await WordleApi.completeGame(this.gameId, { won, attempts, duration_seconds: seconds });
+      this.view.setStatus((won ? "You got it! " : "Out of guesses. ") + "Result saved.");
+      document.dispatchEvent(new Event("wordle:game-saved"));
+    } catch (err) {
+      this.view.setStatus("Could not save your result: " + err.message);
+    }
   }
 
   #bindInput() {
@@ -90,12 +116,24 @@ class GameController {
       points: result.score,
       time: this.timer.elapsed(),
     });
+
+    this.#saveResult(won, result.row + 1, Math.floor(this.timer.elapsed()));
   }
 }
 
-// Modules are deferred, so the DOM is parsed — but guard just in case.
+// [server] Load the word list from the backend, then start the game.
+async function boot() {
+  try {
+    const words = await WordleApi.getWords();
+    new GameController(words);
+  } catch (err) {
+    const status = document.getElementById("status");
+    if (status) status.textContent = "Could not load the word list. Please refresh the page.";
+  }
+}
+
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", () => new GameController());
+  document.addEventListener("DOMContentLoaded", boot);
 } else {
-  new GameController();
+  boot();
 }

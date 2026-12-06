@@ -4,7 +4,8 @@
 
 // Base URL of the PHP backend. Works when the whole project is served by one
 // server (e.g. `php -S localhost:8000` from the project root).
-const API_BASE = `${location.origin}/backend`;
+// Works at the site root (php -S) and in a subfolder such as XAMPP's htdocs/wordle.
+const API_BASE = `${location.origin}${location.pathname.split("/frontend/")[0]}/backend`;
 
 const TOKEN_KEY = "wordle_token";
 
