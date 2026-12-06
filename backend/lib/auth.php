@@ -57,7 +57,7 @@ function require_auth()
         send_json(['error' => 'Missing authorization token.'], 401);
     }
     try {
-        $payload = JWT::decode($token, JWT_SECRET, true);
+        $payload = JWT::decode($token, JWT_SECRET, true, array('HS256'));
     } catch (Exception $e) {
         send_json(['error' => 'Invalid token.'], 401);
     }

@@ -28,7 +28,7 @@ class JWT
 	 * @uses jsonDecode
 	 * @uses urlsafeB64Decode
 	 */
-	public static function decode($jwt, $key = null, $verify = true)
+	public static function decode($jwt, $key = null, $verify = true, $allowedAlgs = array('HS256'))
 	{
 		$tks = explode('.', $jwt);
 		if (count($tks) != 3) {
@@ -46,7 +46,14 @@ class JWT
 			if (empty($header->alg)) {
 				throw new DomainException('Empty algorithm');
 			}
-			if ($sig != JWT::sign("$headb64.$bodyb64", $key, $header->alg)) {
+			// Pin to an explicit allow-list so the token header cannot downgrade
+			// or switch the algorithm (e.g. "none" or an unexpected family).
+			if (is_array($allowedAlgs) && !in_array($header->alg, $allowedAlgs, true)) {
+				throw new UnexpectedValueException('Algorithm not allowed');
+			}
+			$expected = JWT::sign("$headb64.$bodyb64", $key, $header->alg);
+			// Constant-time comparison to avoid signature timing attacks.
+			if (!hash_equals($expected, $sig)) {
 				throw new UnexpectedValueException('Signature verification failed');
 			}
 		}

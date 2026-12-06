@@ -22,9 +22,10 @@ CREATE TABLE IF NOT EXISTS users (
   UNIQUE KEY uq_users_username (username)
 ) ENGINE=InnoDB;
 
--- Dedicated application user. Change the password here AND in backend/config.php.
+-- Dedicated application user. Choose a strong password and use the SAME value
+-- in backend/config.php (DB_PASSWORD). Never commit a real password here.
 CREATE USER IF NOT EXISTS 'wordle_app'@'localhost'
-  IDENTIFIED BY '9it6mSqI8hQGW9yXDqaZURF';
+  IDENTIFIED BY 'CHANGE_ME_choose_a_strong_password';
 
 -- The app only needs row-level CRUD on this one database.
 GRANT SELECT, INSERT, UPDATE, DELETE ON wordle.* TO 'wordle_app'@'localhost';
