@@ -11,37 +11,72 @@
 
     <main>
       <section class="page">
-        <h1>Wordle: Now With 100% More Stress</h1>
+        <h1>Rules</h1>
+        <p class="lead">Everything you need to know to play, score, and win.</p>
 
-        <p class="lead">
-          Welcome to the only place where five letters can ruin your entire day.
-          You get <strong>six guesses</strong> to find a word that was probably
-          sitting right there the whole time. No pressure.
-        </p>
+        <h2>Objective</h2>
+        <p>Find the hidden five-letter word in <strong>six guesses</strong> or fewer.</p>
 
+        <h2>Making a guess</h2>
+        <ul class="rules">
+          <li>Every guess must be exactly five letters and a word from our word list.</li>
+          <li>Type with your keyboard or the on-screen keys, then press <strong>Enter</strong>.</li>
+          <li>A word that is too short or not in the list is rejected with a message and does not use up a guess.</li>
+        </ul>
+
+        <h2>What the tiles mean</h2>
+        <p>Each letter gets a color <em>and</em> a symbol, so you never need to rely on color alone.</p>
+        <ul class="rules">
+          <li><strong>Correct (green, &#10003;):</strong> the letter is in the word and in the right spot.</li>
+          <li><strong>Misplaced (yellow, ~):</strong> the letter is in the word but in a different spot.</li>
+          <li><strong>Absent (gray, &times;):</strong> the letter is not in the word, or all of its copies are already accounted for.</li>
+        </ul>
+
+        <h2>Repeated letters</h2>
         <p>
-          Guess too fast and you'll earn a solid <em>"Not in word list"</em>.
-          Guess too slow and the timer will quietly judge you. Win on the first
-          try and we'll assume you cheated (1024 points, though, so well done).
+          A letter is never credited more times than it appears in the hidden word.
+          Exact matches are marked first; then misplaced letters are marked only while
+          unused copies remain. If the word is ABIDE and you guess SPEED, the first E is
+          marked misplaced and the second E is marked absent.
         </p>
 
+        <h2>Scoring</h2>
         <p>
-          Log in to save your stats and climb the leaderboard, or play as a
-          guest and enjoy the freedom of having absolutely no reputation to
-          protect.
+          A win on guess <em>n</em> earns 1024 &divide; 2<sup><em>n</em>&minus;1</sup> points.
+          A game you do not solve earns 0.
         </p>
+        <table>
+          <caption>Points by winning guess</caption>
+          <thead>
+            <tr><th scope="col">Solved on guess</th><th scope="col">Points</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>1024</td></tr>
+            <tr><td>2</td><td>512</td></tr>
+            <tr><td>3</td><td>256</td></tr>
+            <tr><td>4</td><td>128</td></tr>
+            <tr><td>5</td><td>64</td></tr>
+            <tr><td>6</td><td>32</td></tr>
+            <tr><td>Not solved</td><td>0</td></tr>
+          </tbody>
+        </table>
 
-        <a class="button" href="play.html">Fine, let me play</a>
-        <a class="button secondary" href="howToPlay.html"
-          >Show me how it works</a
-        >
+        <h2>End of the game</h2>
+        <ul class="rules">
+          <li>The game ends immediately when you guess the word, or after your sixth wrong guess.</li>
+          <li>You then see the word, your result, the points earned, and your time, and can start a new game.</li>
+          <li>The timer starts when the board is ready and stops when the game ends.</li>
+          <li>Log in to save your score and time to the leaderboard. Guest games are not saved.</li>
+        </ul>
+
+        <a class="button" href="play.html">Start playing</a>
+        <a class="button secondary" href="howToPlay.html">See examples</a>
       </section>
     </main>
 
     <div id="layout-footer"></div>
 
     <script src="../js/api.js"></script>
-
     <script src="../js/layout/layout.js"></script>
     <script>
       loadLayout("../layout/layout.html");
