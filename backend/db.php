@@ -6,12 +6,18 @@
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/lib/response.php';
 
-/* Attempt to connect to the MySQL database. */
-$link = mysqli_connect(DB_SERVER, DB_USERNAME, DB_PASSWORD, DB_NAME);
+// Make mysqli raise exceptions on error (explicit + portable across PHP
+// versions) so failures are caught by the global handler as clean JSON 500s
+// instead of leaking warnings or partial output.
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
-// Check connection. Fail as JSON so the frontend can handle it uniformly.
-if ($link === false) {
-    send_json(['error' => 'Could not connect to the database.'], 500);
+/* Attempt to connect to the MySQL database. A failure here throws and is turned
+   into a clean JSON 500 by the handler in lib/response.php. */
+try {
+    $link = mysqli_connect(DB_SERVER, DB_USERNAME, DB_PASSWORD, DB_NAME);
+} catch (mysqli_sql_exception $e) {
+    error_log('[wordle] DB connect failed: ' . $e->getMessage());
+    send_json(['error' => 'Could not connect to the database.'], 503);
 }
 
 mysqli_set_charset($link, 'utf8mb4');
